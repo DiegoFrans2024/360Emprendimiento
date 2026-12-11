@@ -63,3 +63,16 @@ export const Spacing = {
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
+
+/** Paleta de marca de 360Emprendimiento (diseño claro, tecnológico y minimalista). */
+export const Brand = {
+  navy: '#0B1B3F',
+  blue: '#1F6FEB',
+  blueSoft: '#EAF2FF',
+  background: '#F4F7FC',
+  card: '#FFFFFF',
+  textMuted: '#5B6478',
+  border: '#E6EBF3',
+  success: '#16A34A',
+  notification: '#1F8BFF',
+} as const;
