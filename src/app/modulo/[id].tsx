@@ -4,9 +4,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AdvisorAvatar } from '@/components/advisor-avatar';
 import { Icon } from '@/components/icon';
-import { getModule, type ModuleFeature } from '@/constants/modules';
+import { getModule, MODULES, type ModuleFeature } from '@/constants/modules';
 import { Brand } from '@/constants/theme';
 import { goBack } from '@/utils/navigation';
+
+// Para la exportación web estática (GitHub Pages): genera una página por módulo.
+export function generateStaticParams() {
+  return MODULES.map((m) => ({ id: m.id }));
+}
 
 export default function ModuloScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
