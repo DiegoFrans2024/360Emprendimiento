@@ -27,6 +27,7 @@ export default function RootLayout() {
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="modulo/[id]" />
+        <Stack.Screen name="conexiones" />
         <Stack.Screen name="asistente" options={{ presentation: 'modal' }} />
       </Stack>
     </ThemeProvider>

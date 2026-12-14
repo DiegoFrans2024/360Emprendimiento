@@ -28,7 +28,11 @@ export function ModuleCard({ module }: { module: BusinessModule }) {
         </View>
 
         <View style={styles.text}>
-          <Text style={styles.title} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>
+          <Text
+            style={[styles.title, hasLongWord(module.title) && styles.titleLong]}
+            numberOfLines={2}
+            adjustsFontSizeToFit
+            minimumFontScale={0.8}>
             {module.title}
           </Text>
           <Text style={styles.subtitle} numberOfLines={2}>
@@ -42,6 +46,11 @@ export function ModuleCard({ module }: { module: BusinessModule }) {
       </View>
     </Pressable>
   );
+}
+
+/** En web no existe adjustsFontSizeToFit: una palabra larga ("Posicionamiento") se partiría. */
+function hasLongWord(title: string) {
+  return title.split(' ').some((word) => word.length > 12);
 }
 
 const styles = StyleSheet.create({
@@ -73,6 +82,10 @@ const styles = StyleSheet.create({
     lineHeight: 21,
     fontWeight: '800',
     color: '#FFFFFF',
+  },
+  titleLong: {
+    fontSize: 14.5,
+    letterSpacing: -0.3,
   },
   subtitle: {
     fontSize: 12,

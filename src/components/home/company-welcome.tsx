@@ -1,9 +1,11 @@
 import { Image } from 'expo-image';
-import { StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/icon';
 import type { ConnectedCompany } from '@/constants/company';
 import { Brand } from '@/constants/theme';
+import { useConnections } from '@/state/connections';
 
 /** Logo de la empresa. Sin imagen, muestra sus iniciales sobre un degradado. */
 export function CompanyLogo({ company, size = 56 }: { company: ConnectedCompany; size?: number }) {
@@ -45,10 +47,16 @@ export function CompanyLogo({ company, size = 56 }: { company: ConnectedCompany;
   );
 }
 
-/** Bloque de bienvenida con la empresa conectada al aplicativo. */
+/** Bloque de bienvenida con la empresa conectada. Al tocarlo abre la pantalla de conexiones. */
 export function CompanyWelcome({ company }: { company: ConnectedCompany }) {
+  const canales = useConnections().filter((c) => c.estado === 'conectado').length;
+
   return (
-    <View style={styles.card}>
+    <Pressable
+      onPress={() => router.push('/conexiones')}
+      accessibilityRole="button"
+      accessibilityLabel={`${company.nombre}. ${canales} canales conectados. Abrir conexiones`}
+      style={styles.card}>
       <CompanyLogo company={company} />
 
       <View style={styles.body}>
@@ -56,25 +64,33 @@ export function CompanyWelcome({ company }: { company: ConnectedCompany }) {
         <Text style={styles.name} numberOfLines={1}>
           {company.nombre}
         </Text>
-      </View>
-
-      <View
-        style={[styles.status, !company.conectada && styles.statusOff]}
-        accessibilityLabel={company.conectada ? 'Empresa conectada' : 'Empresa desconectada'}>
-        <Icon
-          icon={
-            company.conectada
-              ? { ios: 'checkmark.circle.fill', android: 'check_circle' }
-              : { ios: 'xmark.circle.fill', android: 'cancel' }
-          }
-          size={14}
-          color={company.conectada ? Brand.success : '#DC2626'}
-        />
-        <Text style={[styles.statusText, !company.conectada && styles.statusTextOff]}>
-          {company.conectada ? 'Conectado' : 'Desconectado'}
+        <Text style={styles.manage} numberOfLines={1}>
+          {canales} {canales === 1 ? 'canal' : 'canales'} · Gestionar
         </Text>
       </View>
-    </View>
+
+      <View style={styles.side}>
+        <View
+          style={[styles.status, !company.conectada && styles.statusOff]}
+          accessibilityLabel={company.conectada ? 'Empresa conectada' : 'Empresa desconectada'}>
+          <Icon
+            icon={
+              company.conectada
+                ? { ios: 'checkmark.circle.fill', android: 'check_circle' }
+                : { ios: 'xmark.circle.fill', android: 'cancel' }
+            }
+            size={14}
+            color={company.conectada ? Brand.success : '#DC2626'}
+          />
+          <Text style={[styles.statusText, !company.conectada && styles.statusTextOff]}>
+            {company.conectada ? 'Conectado' : 'Desconectado'}
+          </Text>
+        </View>
+        <View style={styles.chevron}>
+          <Icon icon={{ ios: 'chevron.right', android: 'chevron_right' }} size={12} color={Brand.blue} />
+        </View>
+      </View>
+    </Pressable>
   );
 }
 
@@ -120,6 +136,24 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '800',
     color: Brand.navy,
+  },
+  manage: {
+    marginTop: 2,
+    fontSize: 12,
+    fontWeight: '700',
+    color: Brand.blue,
+  },
+  side: {
+    alignItems: 'flex-end',
+    gap: 8,
+  },
+  chevron: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Brand.blueSoft,
   },
   status: {
     flexDirection: 'row',
