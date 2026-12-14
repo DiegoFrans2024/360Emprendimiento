@@ -1,8 +1,13 @@
 name: Publicar web en GitHub Pages
 
+# Publica dos apps en el mismo sitio:
+#   rama main    -> https://diegofrans2024.github.io/360Emprendimiento/
+#   rama asesora -> https://diegofrans2024.github.io/360Emprendimiento/asesora/
+# Un push a cualquiera de las dos ramas vuelve a construir ambas.
+
 on:
   push:
-    branches: [main]
+    branches: [main, asesora]
   workflow_dispatch:
 
 permissions:
@@ -19,22 +24,44 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: app-main
+      - uses: actions/checkout@v4
+        with:
+          ref: asesora
+          path: app-asesora
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - name: Exportar la web
-        run: npx expo export -p web
+          cache-dependency-path: '*/package-lock.json'
+
+      - name: Exportar app principal (main)
+        working-directory: app-main
+        run: npm ci && npx expo export -p web
         env:
           GITHUB_PAGES: '1'
-      - name: Páginas de respaldo
+          EXPO_BASE_URL: /360Emprendimiento
+
+      - name: Exportar app con la asesora (asesora)
+        working-directory: app-asesora
+        run: npm ci && npx expo export -p web
+        env:
+          GITHUB_PAGES: '1'
+          EXPO_BASE_URL: /360Emprendimiento/asesora
+
+      - name: Unir los dos sitios
         run: |
-          touch dist/.nojekyll
-          cp dist/index.html dist/404.html
+          mkdir site
+          cp -R app-main/dist/. site/
+          cp -R app-asesora/dist site/asesora
+          touch site/.nojekyll
+          cp site/index.html site/404.html
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: site
 
   deploy:
     needs: build
