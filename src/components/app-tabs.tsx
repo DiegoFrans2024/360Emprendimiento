@@ -69,7 +69,7 @@ function AssistantButton() {
         <Pressable
           onPress={() => router.push('/asistente')}
           accessibilityRole="button"
-          accessibilityLabel="Hablar con tu asesor 360"
+          accessibilityLabel="Hablar con tu asesora 360"
           style={styles.assistant}>
           <AdvisorAvatar size={76} />
           <View style={styles.assistantMic}>

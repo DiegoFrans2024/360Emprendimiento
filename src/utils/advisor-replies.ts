@@ -2,7 +2,7 @@ import { CONNECTED_COMPANY } from '@/constants/company';
 import { SAMPLE_HIGHLIGHTS } from '@/constants/highlights';
 
 /**
- * Respuestas SIMULADAS del asesor 360, por palabras clave.
+ * Respuestas SIMULADAS dla asesora 360, por palabras clave.
  * Reemplazar por la llamada al servicio de IA cuando exista el backend.
  */
 

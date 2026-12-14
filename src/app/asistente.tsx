@@ -41,7 +41,7 @@ export default function AsistenteScreen() {
     {
       id: 0,
       from: 'asesor',
-      text: `¡Hola! Soy tu asesor 360 👋. Conozco los datos de ${CONNECTED_COMPANY.nombre}. ¿En qué te ayudo hoy?`,
+      text: `¡Hola! Soy tu asesora 360 👋. Conozco los datos de ${CONNECTED_COMPANY.nombre}. ¿En qué te ayudo hoy?`,
     },
   ]);
 
@@ -82,7 +82,7 @@ export default function AsistenteScreen() {
       <View style={[styles.header, { paddingTop: Platform.OS === 'ios' ? 16 : insets.top + 12 }]}>
         <AdvisorAvatar size={44} />
         <View style={styles.headerBody}>
-          <Text style={styles.headerTitle}>Asesor 360</Text>
+          <Text style={styles.headerTitle}>Asesora 360</Text>
           <View style={styles.onlineRow}>
             <View style={styles.onlineDot} />
             <Text style={styles.headerSubtitle}>{typing ? 'Escribiendo…' : 'En línea'}</Text>

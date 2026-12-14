@@ -6,7 +6,7 @@ import { Icon } from '@/components/icon';
 import { Brand } from '@/constants/theme';
 
 /**
- * Asesor 360 centrado como protagonista de la pantalla, con acceso por voz.
+ * Asesora 360 centrado como protagonista de la pantalla, con acceso por voz.
  */
 export function AdvisorHero() {
   const openAssistant = () => router.push('/asistente');
@@ -16,7 +16,7 @@ export function AdvisorHero() {
       <Pressable
         onPress={openAssistant}
         accessibilityRole="button"
-        accessibilityLabel="Hablar con tu asesor 360"
+        accessibilityLabel="Hablar con tu asesora 360"
         style={styles.avatarGlow}>
         <View style={styles.avatarRing}>
           <AdvisorAvatar size={AVATAR - 10} />
@@ -26,7 +26,7 @@ export function AdvisorHero() {
         </View>
       </Pressable>
 
-      <Text style={styles.hello}>¡Hola! 👋 Soy tu asesor 360</Text>
+      <Text style={styles.hello}>¡Hola! 👋 Soy tu asesora 360</Text>
       <Text style={styles.text}>Te ayudo a gestionar y hacer crecer tu negocio.</Text>
 
       <Pressable onPress={openAssistant} accessibilityRole="button" style={styles.talkButton}>

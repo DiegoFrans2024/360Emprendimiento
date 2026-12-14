@@ -9,7 +9,7 @@ export default function AyudaScreen() {
       subtitle="Estamos para acompañarte."
       items={[
         {
-          title: 'Habla con tu asesor 360',
+          title: 'Habla con tu asesora 360',
           description: 'Resuelve tus dudas sobre el negocio al instante.',
           icon: { ios: 'bubble.left.and.text.bubble.right.fill', android: 'smart_toy' },
           onPress: () => router.push('/asistente'),

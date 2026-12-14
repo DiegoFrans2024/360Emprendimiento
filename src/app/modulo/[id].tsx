@@ -86,7 +86,7 @@ export default function ModuloScreen() {
         <View style={[styles.tip, { backgroundColor: `${module.accent}14`, borderColor: `${module.accent}40` }]}>
           <AdvisorAvatar size={48} />
           <View style={styles.tipBody}>
-            <Text style={[styles.tipTitle, { color: module.accent }]}>Consejo de tu asesor 360</Text>
+            <Text style={[styles.tipTitle, { color: module.accent }]}>Consejo de tu asesora 360</Text>
             <Text style={styles.tipText}>{module.tip}</Text>
           </View>
         </View>

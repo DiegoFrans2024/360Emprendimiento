@@ -104,9 +104,9 @@ export const DATA_CHANNELS: DataChannelInfo[] = [
   {
     kind: 'mcp',
     titulo: 'Servidor MCP',
-    corto: 'Para que el asesor 360 use otra herramienta',
+    corto: 'Para que la asesora 360 use otra herramienta',
     explicacion:
-      'Un servidor MCP deja que tu asesor 360 consulte otra herramienta por ti, por ejemplo tu calendario o tu tienda en línea. Pega la URL que te da el servicio.',
+      'Un servidor MCP deja que tu asesora 360 consulte otra herramienta por ti, por ejemplo tu calendario o tu tienda en línea. Pega la URL que te da el servicio.',
     ejemplos: 'Cualquier servicio que ofrezca una URL MCP',
     color: '#0B1B3F',
     icon: { ios: 'point.3.connected.trianglepath.dotted', android: 'hub' },

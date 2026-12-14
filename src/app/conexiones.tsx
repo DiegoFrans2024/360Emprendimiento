@@ -31,7 +31,7 @@ import { goBack } from '@/utils/navigation';
 const PASOS = [
   'Elige un canal: una red social, tus archivos en la nube o el sistema que ya usas.',
   'Inicia sesión o pega el enlace. Solo pedimos permiso de lectura.',
-  'Listo: tus datos aparecen en los módulos y el asesor 360 los usa para aconsejarte.',
+  'Listo: tus datos aparecen en los módulos y la asesora 360 los usa para aconsejarte.',
 ];
 
 export default function ConexionesScreen() {
@@ -318,7 +318,7 @@ function AddForm({ info, onBack, onDone }: { info: DataChannelInfo; onBack: () =
       return;
     }
     if (info.pideContenido && contenido.length === 0) {
-      setError('Marca qué hay en el archivo, así el asesor sabe dónde buscar.');
+      setError('Marca qué hay en el archivo, así la asesora sabe dónde buscar.');
       return;
     }
     addConnection({
